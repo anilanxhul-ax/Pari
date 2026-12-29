@@ -352,3 +352,172 @@ hugBtn.addEventListener("click", (e) => {
     }, i * 45);
   }
 });
+// Floating "Open When..." Mini Letters
+const owStyle = document.createElement("style");
+owStyle.textContent = `
+  .ow-float-btn {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 9998;
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-family: inherit;
+  }
+  .ow-float-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 10px 24px rgba(236, 72, 153, 0.5);
+  }
+  .ow-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 15, 45, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .ow-overlay.open {
+    display: flex;
+  }
+  .ow-modal {
+    background: #fff9fc;
+    border: 2px solid #f3d5e8;
+    border-radius: 22px;
+    max-width: 420px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 16px 40px rgba(76, 29, 149, 0.25);
+    text-align: center;
+    position: relative;
+    color: #4c1d95;
+  }
+  .ow-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #936b99;
+  }
+  .ow-modal h3 {
+    margin: 0 0 14px;
+    font-size: 20px;
+  }
+  .ow-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .ow-card {
+    background: #fff;
+    border: 1.5px solid #e9d5ff;
+    border-radius: 14px;
+    padding: 12px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b21a8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .ow-card:hover, .ow-card.active {
+    background: #f5e8ff;
+    border-color: #a855f7;
+    transform: translateY(-2px);
+  }
+  .ow-letter-box {
+    background: #fff;
+    border: 1.5px dashed #d8b4fe;
+    border-radius: 14px;
+    padding: 14px;
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #4a235a;
+  }
+`;
+document.head.appendChild(owStyle);
+
+const owBtn = document.createElement("button");
+owBtn.className = "ow-float-btn";
+owBtn.type = "button";
+owBtn.textContent = "Open When... 💌";
+document.body.appendChild(owBtn);
+
+const owData = [
+  {
+    title: "When you're sad 🥺",
+    text: "Bura din hamesha ke liye nahi rehta. Take a deep breath, listen to your favourite BTS song, aur yaad rakhna tumhare liye koi hamesha pray aur cheer kar raha hai. 💜"
+  },
+  {
+    title: "When you miss me ♡",
+    text: "Distance sirf map par hota hai, dil mein nahi. Aankhein band karo, ek lambi saans lo, aur ye socho ki main bhi kahin na kahin tumhari smile ke baare mein hi soch raha hoon. ✨"
+  },
+  {
+    title: "When you need a smile 😊",
+    text: "Reminder: Tumhari smile is duniya ki sabse khoobsurat cheez hai. Abhi ek chhoti si smile do—haan, bilkul waise hi! You look prettier when you're happy. 🌷"
+  },
+  {
+    title: "When you're stressed 🫂",
+    text: "Har cheez ek hi din mein solve karna zaroori nahi hai. Thoda rest lo, paani piyo, ek cosy drama dekho—tum jitna sochti ho usse kahin zyada strong ho! 💗"
+  }
+];
+
+const owOverlay = document.createElement("div");
+owOverlay.className = "ow-overlay";
+owOverlay.innerHTML = `
+  <div class="ow-modal">
+    <button class="ow-close" type="button" aria-label="Close">✕</button>
+    <h3>Open When... 💌</h3>
+    <div class="ow-grid"></div>
+    <div class="ow-letter-box">Upar kisi bhi letter par tap karo... ♡</div>
+  </div>
+`;
+document.body.appendChild(owOverlay);
+
+const owGrid = owOverlay.querySelector(".ow-grid");
+const owLetterBox = owOverlay.querySelector(".ow-letter-box");
+
+owData.forEach((item) => {
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "ow-card";
+  card.textContent = item.title;
+  card.addEventListener("click", (e) => {
+    e.stopPropagation();
+    owGrid.querySelectorAll(".ow-card").forEach(c => c.classList.remove("active"));
+    card.classList.add("active");
+    owLetterBox.textContent = item.text;
+  });
+  owGrid.appendChild(card);
+});
+
+owBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  owOverlay.classList.add("open");
+});
+
+owOverlay.querySelector(".ow-close").addEventListener("click", (e) => {
+  e.stopPropagation();
+  owOverlay.classList.remove("open");
+});
+
+owOverlay.addEventListener("click", (e) => {
+  if (e.target === owOverlay) owOverlay.classList.remove("open");
+});
