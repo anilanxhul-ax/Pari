@@ -143,22 +143,6 @@ function buildMemory() {
   });
 }
 buildMemory();
-  const grid = $("memoryGrid"); grid.innerHTML = "";
-  shuffle(memorySymbols).forEach((symbol, i) => {
-    const card = document.createElement("button"); card.className = "memory-card"; card.textContent = "♡"; card.dataset.symbol = symbol; card.dataset.index = i;
-    card.addEventListener("click", () => {
-      if (memoryLock || card.classList.contains("matched") || card === memoryFirst) return;
-      card.textContent = symbol;
-      if (!memoryFirst) { memoryFirst = card; return; }
-      if (memoryFirst.dataset.symbol === card.dataset.symbol) {
-        memoryFirst.classList.add("matched"); card.classList.add("matched"); memoryFirst = null; memoryMatches++;
-        $("memoryFeedback").textContent = `Lovely match! Matches: ${memoryMatches} / 3`;
-        if (memoryMatches === 3) completeGame("memory", "All pairs matched! Brilliant, Pari! 🧩");
-      } else {
-        memoryLock = true; const first = memoryFirst; memoryFirst = null;
-        setTimeout(() => { first.textContent = "♡"; card.textContent = "♡"; memoryLock = false; }, 750);
-      }
-    });
     grid.append(card);
   });
 }
