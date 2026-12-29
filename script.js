@@ -235,3 +235,120 @@ document.addEventListener("click", (e) => {
     heart.remove();
   }, 1000);
 });
+// Floating Virtual Hug Button + Hearts Rain
+const hugStyle = document.createElement("style");
+hugStyle.textContent = `
+  .hug-btn {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 9998;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(168, 85, 247, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-family: inherit;
+  }
+  .hug-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 10px 24px rgba(236, 72, 153, 0.55);
+  }
+  .hug-btn:active {
+    transform: scale(0.96);
+  }
+  .hug-rain-heart {
+    position: fixed;
+    top: -30px;
+    z-index: 9999;
+    pointer-events: none;
+    user-select: none;
+    animation: hugFall linear forwards;
+  }
+  @keyframes hugFall {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(105vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+  .hug-popup {
+    position: fixed;
+    bottom: 78px;
+    right: 22px;
+    z-index: 9999;
+    max-width: 260px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #4c1d95;
+    padding: 14px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.4;
+    box-shadow: 0 10px 30px rgba(76, 29, 149, 0.22);
+    border: 1.5px solid #e9d5ff;
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+  .hug-popup.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+`;
+document.head.appendChild(hugStyle);
+
+const hugBtn = document.createElement("button");
+hugBtn.className = "hug-btn";
+hugBtn.type = "button";
+hugBtn.textContent = "Need a hug? 🫂";
+document.body.appendChild(hugBtn);
+
+const hugPopup = document.createElement("div");
+hugPopup.className = "hug-popup";
+document.body.appendChild(hugPopup);
+
+const hugMessages = [
+  "Sending you the tightest virtual hug right now! 💜🫂",
+  "No matter how far we are, you're never alone. Big hug for my special one! ♡",
+  "Thoda sa stress kam hua? Ye lo ek aur warm hug! ✨💗",
+  "Whenever your day feels heavy, just tap this and remember I'm cheering for you. 🌷"
+];
+
+let hugTimeout;
+hugBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+
+  // Random cute message show karein
+  hugPopup.textContent = hugMessages[Math.floor(Math.random() * hugMessages.length)];
+  hugPopup.classList.add("show");
+  clearTimeout(hugTimeout);
+  hugTimeout = setTimeout(() => {
+    hugPopup.classList.remove("show");
+  }, 4000);
+
+  // Hearts ki baarish
+  const rainEmojis = ["💜", "💗", "♡", "🫂", "✨", "🌷"];
+  for (let i = 0; i < 40; i++) {
+    setTimeout(() => {
+      const drop = document.createElement("span");
+      drop.className = "hug-rain-heart";
+      drop.textContent = rainEmojis[Math.floor(Math.random() * rainEmojis.length)];
+      drop.style.left = `${Math.random() * 100}vw`;
+      drop.style.fontSize = `${16 + Math.random() * 18}px`;
+      const duration = 2.2 + Math.random() * 2;
+      drop.style.animationDuration = `${duration}s`;
+      document.body.appendChild(drop);
+
+      setTimeout(() => drop.remove(), duration * 1000);
+    }, i * 45);
+  }
+});
