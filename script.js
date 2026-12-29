@@ -93,10 +93,56 @@ function showQuestion() {
 }
 $("quizStart").addEventListener("click", showQuestion);
 
-// Memory match: emoji cards, no extra images required.
-const memorySymbols = ["🌷","🦋","💜","🌷","🦋","💜"];
-function shuffle(arr) { return arr.map(v=>({v,sort:Math.random()})).sort((a,b)=>a.sort-b.sort).map(x=>x.v); }
+// Memory match: using uploaded photos
+const memorySymbols = [
+  "assets/pari-1.jpg", "assets/pari-2.jpg", "assets/pari-5.jpg",
+  "assets/pari-1.jpg", "assets/pari-2.jpg", "assets/pari-5.jpg"
+];
+
+function shuffle(arr) {
+  return arr.map(v => ({ v, sort: Math.random() })).sort((a, b) => a.sort - b.sort).map(x => x.v);
+}
+
 function buildMemory() {
+  const grid = $("memoryGrid");
+  grid.innerHTML = "";
+  shuffle(memorySymbols).forEach((imgPath, i) => {
+    const card = document.createElement("button");
+    card.className = "memory-card";
+    card.textContent = "♡";
+    card.dataset.symbol = imgPath;
+    card.dataset.index = i;
+    card.addEventListener("click", () => {
+      if (memoryLock || card.classList.contains("matched") || card === memoryFirst) return;
+      
+      card.innerHTML = `<img src="${imgPath}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">`;
+      
+      if (!memoryFirst) {
+        memoryFirst = card;
+        return;
+      }
+      if (memoryFirst.dataset.symbol === card.dataset.symbol) {
+        memoryFirst.classList.add("matched");
+        card.classList.add("matched");
+        memoryFirst = null;
+        memoryMatches++;
+        $("memoryFeedback").textContent = `Lovely match! Matches: ${memoryMatches} / 3`;
+        if (memoryMatches === 3) completeGame("memory", "All pairs matched! Brilliant, Pari! 🧩");
+      } else {
+        memoryLock = true;
+        const first = memoryFirst;
+        memoryFirst = null;
+        setTimeout(() => {
+          first.textContent = "♡";
+          card.textContent = "♡";
+          memoryLock = false;
+        }, 750);
+      }
+    });
+    grid.append(card);
+  });
+}
+buildMemory();
   const grid = $("memoryGrid"); grid.innerHTML = "";
   shuffle(memorySymbols).forEach((symbol, i) => {
     const card = document.createElement("button"); card.className = "memory-card"; card.textContent = "♡"; card.dataset.symbol = symbol; card.dataset.index = i;
