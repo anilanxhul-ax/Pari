@@ -158,17 +158,6 @@ $("openGiftBtn").addEventListener("click", () => {
     }
   }
 });
-
-// Optional music: add assets/music.mp3. Browsers require a click before sound can play.
-let music = new Audio("assets/music.mp3"); music.loop = true; music.volume = 0.35;
-let musicOn = false;
-$("musicBtn").addEventListener("click", async () => {
-  try {
-    if (!musicOn) { await music.play(); musicOn = true; $("musicBtn").textContent = "♫ Music: on"; }
-    else { music.pause(); musicOn = false; $("musicBtn").textContent = "♫ Music: off"; }
-  } catch(e) { toast("Add your music file as assets/music.mp3 first. 🎵"); }
-});
-
 // Floating decorative stars
 for(let i=0;i<22;i++) {
   const s=document.createElement("span"); s.className="sparkle"; s.textContent=["✦","✧","♡"][i%3];
