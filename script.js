@@ -463,19 +463,19 @@ document.body.appendChild(owBtn);
 const owData = [
   {
     title: "When you're sad 🥺",
-    text: "Bura din hamesha ke liye nahi rehta. Take a deep breath, listen to your favourite BTS song, aur yaad rakhna tumhare liye koi hamesha pray aur cheer kar raha hai. 💜"
+    text: "Bura din hamesha ke liye nhi rehta. Take a deep breath, listen to your favourite BTS song, or yaad rakhna paglu tumhare liye koi hamesha pray or cheer kar rha h. 💜"
   },
   {
     title: "When you miss me ♡",
-    text: "Distance sirf map par hota hai, dil mein nahi. Aankhein band karo, ek lambi saans lo, aur ye socho ki main bhi kahin na kahin tumhari smile ke baare mein hi soch raha hoon. ✨"
+    text: "Distance sirf map par hi h, dil m nhi. Aankhe band kro, ek lambi saans lo, or ye socho ki m bhi kahi na kahi tumhari smile ke bare m hi soch rha hu. ✨"
   },
   {
     title: "When you need a smile 😊",
-    text: "Reminder: Tumhari smile is duniya ki sabse khoobsurat cheez hai. Abhi ek chhoti si smile do—haan, bilkul waise hi! You look prettier when you're happy. 🌷"
+    text: "Reminder: Tumhari smile is duniya ki sabse khoobsurat cheej h. Abhi ek chhoti si smile kro, bilkul waise hi! You look prettier when you're happy. 🌷"
   },
   {
     title: "When you're stressed 🫂",
-    text: "Har cheez ek hi din mein solve karna zaroori nahi hai. Thoda rest lo, paani piyo, ek cosy drama dekho—tum jitna sochti ho usse kahin zyada strong ho! 💗"
+    text: "text: "Stress ko mute par daalo, headphones lagao, aur ek warm comfort show ya apna favourite BTS song play karo. You deserve peace, always. 💜🎶""
   }
 ];
 
