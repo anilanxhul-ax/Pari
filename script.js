@@ -473,9 +473,9 @@ const owData = [
     title: "When you need a smile 😊",
     text: "Reminder: Tumhari smile is duniya ki sabse khoobsurat cheej h. Abhi ek chhoti si smile kro, bilkul waise hi! You look prettier when you're happy. 🌷"
   },
-  {
+ {
   title: "When you're stressed 🫂",
-  text: "text: "Stress ko mute par daalo, headphones lagao, aur ek warm comfort show ya apna favourite BTS song play karo. You deserve peace, always. 💜🎶""
+  text: "Stress ko mute par daalo, headphones lagao, aur ek warm comfort show ya apna favourite BTS song play karo. You deserve peace, always. 💜🎶"
 }
 ];
 
