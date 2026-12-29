@@ -143,11 +143,6 @@ function buildMemory() {
   });
 }
 buildMemory();
-    grid.append(card);
-  });
-}
-buildMemory();
-
 // Final gift
 $("openGiftBtn").addEventListener("click", () => {
   if (Object.values(completed).every(Boolean)) {
