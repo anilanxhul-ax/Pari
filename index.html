@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#281b3d">
+  <title>A Little Universe of Pari ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home">♡ Pari's little universe</a>
+    <button class="music-btn" id="musicBtn" type="button" aria-label="Toggle music">♫ Music: off</button>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="eyebrow">A tiny universe, made just for you</div>
+      <h1>Dear <span class="script-name">Pari</span><span class="pink">♡</span></h1>
+      <p class="hero-subtitle">Some people make ordinary days feel a little more magical.<br>This little world is for one of them.</p>
+      <div class="hero-orbit" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span><span>☾</span></div>
+      <p class="new-year">Happy New Year <strong>2027</strong> ✨</p>
+      <button class="primary-btn" id="startBtn">Open your little surprise <span>♡</span></button>
+      <div class="scroll-note">A little adventure is waiting below ↓</div>
+    </section>
+
+    <section class="section intro-section" id="hello">
+      <p class="eyebrow">A note before we begin</p>
+      <h2>Welcome to your <span class="script-inline">happy place</span></h2>
+      <p class="section-copy">Pari, this isn't just a New Year wish. It's a tiny collection of smiles, silly games, sweet words and little surprises — made especially for you.</p>
+      <div class="quote-card">“I hope this year is gentle with you, generous to your dreams, and full of reasons to smile.”</div>
+    </section>
+
+    <section class="section" id="gallery">
+      <p class="eyebrow">Little moments, big smiles</p>
+      <h2>Pari's <span class="script-inline">little gallery</span> 📸</h2>
+      <p class="section-copy">A few moments that deserve their own little spotlight.</p>
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <p class="tiny-note">Add your favourite photos in the <code>assets</code> folder and name them pari-1.jpg, pari-2.jpg and so on.</p>
+    </section>
+
+    <section class="section words-section" id="words">
+      <p class="eyebrow">A little reminder</p>
+      <h2>Things that make <span class="script-inline">Pari special</span></h2>
+      <div class="compliment-card">
+        <div class="compliment-icon">💌</div>
+        <p id="complimentText">Your smile has a way of making a day feel better.</p>
+        <button class="secondary-btn" id="complimentBtn">Another little compliment ✨</button>
+      </div>
+    </section>
+
+    <section class="section games-section" id="games">
+      <p class="eyebrow">Play your way to a surprise</p>
+      <h2>Pari's <span class="script-inline">fun zone</span> 🎮</h2>
+      <p class="section-copy">Three tiny games. Three little wins. One special surprise at the end.</p>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Your surprise progress</span><strong id="progressText">0 / 3 unlocked</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <article class="game-card" id="heartGame">
+        <div class="game-number">GAME 01</div>
+        <h3>Find the hidden hearts ❤️</h3>
+        <p>Tap all five hearts hiding in this little garden. Each one has a message for you.</p>
+        <div class="heart-garden" id="heartGarden">
+          <button class="hidden-heart" style="--x:12%;--y:25%" aria-label="Find heart">✿</button>
+          <button class="hidden-heart" style="--x:75%;--y:18%" aria-label="Find heart">✿</button>
+          <button class="hidden-heart" style="--x:48%;--y:55%" aria-label="Find heart">✿</button>
+          <button class="hidden-heart" style="--x:83%;--y:72%" aria-label="Find heart">✿</button>
+          <button class="hidden-heart" style="--x:19%;--y:78%" aria-label="Find heart">✿</button>
+          <span class="garden-hint">A little garden full of surprises 🌷</span>
+        </div>
+        <p class="game-feedback" id="heartFeedback" aria-live="polite">Found: 0 / 5 hearts</p>
+      </article>
+
+      <article class="game-card" id="quizGame">
+        <div class="game-number">GAME 02</div>
+        <h3>How well do you know your favourites? ✨</h3>
+        <p>A fun little quiz inspired by things you love.</p>
+        <div id="quizArea">
+          <p class="quiz-question" id="quizQuestion">Ready, Pari?</p>
+          <div class="quiz-options" id="quizOptions">
+            <button class="secondary-btn" id="quizStart">Let's play!</button>
+          </div>
+          <p class="game-feedback" id="quizFeedback" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <article class="game-card" id="memoryGame">
+        <div class="game-number">GAME 03</div>
+        <h3>Little memory match 🧩</h3>
+        <p>Find the matching pairs. No rush — enjoy the game!</p>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <p class="game-feedback" id="memoryFeedback" aria-live="polite">Matches: 0 / 3</p>
+      </article>
+    </section>
+
+    <section class="section dream-section" id="dreams">
+      <p class="eyebrow">For all the lovely things ahead</p>
+      <h2>Pari's <span class="script-inline">dream list</span> 🌏</h2>
+      <p class="section-copy">May this year bring you closer to every little thing that makes your heart happy.</p>
+      <div class="dream-list">
+        <div>🎤 A day filled with BTS music and happiness</div>
+        <div>🎬 More beautiful BL stories and favourite dramas</div>
+        <div>🇹🇭 A dream trip to Thailand, someday</div>
+        <div>🌸 New places, new memories and lots of laughter</div>
+      </div>
+      <p class="tiny-note">May every “someday” slowly become “today”. ♡</p>
+    </section>
+
+    <section class="section final-section" id="finalGift">
+      <p class="eyebrow">Something is waiting for you</p>
+      <h2>One last thing, <span class="script-inline">Pari...</span></h2>
+      <p class="section-copy">Finish all three games to unlock your little gift.</p>
+      <div class="gift-area">
+        <div class="gift-box" id="giftBox" aria-label="Locked gift box">
+          <div class="gift-lid"></div><div class="gift-bow">♡</div><div class="gift-ribbon"></div>
+        </div>
+        <p class="gift-status" id="giftStatus">Your gift is waiting to be unlocked 🔒</p>
+        <button class="primary-btn" id="openGiftBtn" disabled>Unlock my gift 🎁</button>
+      </div>
+      <div class="letter hidden" id="letter">
+        <div class="letter-top">A little letter for you 💌</div>
+        <h3>Dear Pari,</h3>
+        <p>I don't know what this new year has planned for you, but I genuinely hope it brings you endless happiness, beautiful memories, unexpected adventures and countless reasons to smile.</p>
+        <p>I hope you get to visit Thailand someday, enjoy all the music and stories you love, meet wonderful people and make those little dreams come true.</p>
+        <p>Keep smiling, keep being your wonderfully unique self, and never forget that you deserve kindness, peace and all the happiness in the world.</p>
+        <p class="letter-sign">Happy New Year, my favourite human. ❤️</p>
+        <div class="letter-stars">✦ ✧ ♡ ✧ ✦</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made with a little extra care, just for Pari ♡ <span>2027</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
