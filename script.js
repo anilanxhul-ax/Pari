@@ -1,11 +1,11 @@
 const $ = (id) => document.getElementById(id);
 const compliments = [
   "Your smile has a way of making a day feel better. ♡",
-  "You make being your wonderfully unique self look effortless.",
-  "The world needs more kindness like yours.",
-  "You deserve the same happiness you bring to others.",
-  "Never underestimate how special your little quirks are.",
-  "Your dreams deserve big chances and beautiful beginnings."
+  "Out of all the people in this world, you'll always be my favourite part. ♡.",
+  "Your smile is honestly the prettiest thing I've ever seen. ✨",
+  "No matter how far we are, you're always the closest to my heart. 💗",
+  "I just want to be one of the reasons you smile every single day.",
+  "The way you care about little things is what makes you so rare.🌷"
 ];
 let complimentIndex = 0;
 let completed = { hearts:false, quiz:false, memory:false };
