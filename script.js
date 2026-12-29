@@ -176,3 +176,35 @@ for(let i=0;i<22;i++) {
   s.style.animationDuration=(8+Math.random()*10)+"s"; s.style.fontSize=(10+Math.random()*14)+"px";
   $("sparkles").append(s);
 }
+const bgMusic = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+if (bgMusic && musicBtn) {
+  const tryPlayMusic = () => {
+    bgMusic.play().then(() => {
+      musicBtn.textContent = "♫ Music: on";
+    }).catch(() => {
+      // Browser ne autoplay roka ho to pehle click/tap par chal jayega
+    });
+  };
+
+  // Page khulte hi music chalane ki koshish karein
+  tryPlayMusic();
+
+  // Agar browser ne roka ho, to screen par kahin bhi pehle click/tap par start ho jayega
+  document.addEventListener("click", () => {
+    if (bgMusic.paused) tryPlayMusic();
+  }, { once: true });
+
+  // Button se manual ON/OFF
+  musicBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (bgMusic.paused) {
+      bgMusic.play();
+      musicBtn.textContent = "♫ Music: on";
+    } else {
+      bgMusic.pause();
+      musicBtn.textContent = "♫ Music: off";
+    }
+  });
+}
