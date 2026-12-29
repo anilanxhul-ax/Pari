@@ -197,3 +197,41 @@ if (bgMusic && musicBtn) {
     }
   });
 }
+// Click par floating hearts effect
+const heartStyle = document.createElement("style");
+heartStyle.textContent = `
+  .click-heart {
+    position: fixed;
+    pointer-events: none;
+    user-select: none;
+    font-size: 20px;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    animation: floatHeartUp 1s ease-out forwards;
+  }
+  @keyframes floatHeartUp {
+    0% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -120px) scale(1.4);
+    }
+  }
+`;
+document.head.appendChild(heartStyle);
+
+document.addEventListener("click", (e) => {
+  const hearts = ["💜", "💗", "♡", "✨", "🌷"];
+  const heart = document.createElement("span");
+  heart.className = "click-heart";
+  heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+  heart.style.left = `${e.clientX}px`;
+  heart.style.top = `${e.clientY}px`;
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 1000);
+});
