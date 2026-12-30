@@ -768,10 +768,10 @@ owOverlay.addEventListener("click", (e) => {
   const box = document.createElement("div");
   box.className = "borahae-box";
   box.innerHTML = `
-    <p class="borahae-quote">"I purple you — hamesha aise hi trust, care aur khushiyan bani rahein. 💜"</p>
+    <p class="borahae-quote">"I purple you — hamesha aise hi trust, care or khushiyan bani rahe. 💜"</p>
     <button type="button" class="borahae-badge" id="borahaeBtn">💜 Tap for Borahae</button>
     <div class="borahae-secret" id="borahaeSecret">
-      Borahae (I Purple You) — rainbow ke aakhiri rang ki tarah, ye bond bhi hamesha ke liye hai. 💜✨
+      Borahae (I Purple You) — rainbow ke aakhiri rang ki tarah, ye bond bhi hamesha ke liye h. 💜✨
     </div>
   `;
 
