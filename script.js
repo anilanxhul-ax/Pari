@@ -713,7 +713,7 @@ owOverlay.addEventListener("click", (e) => {
     .night-toggle-btn {
       position: fixed;
       top: 18px;
-      right: 18px;
+      right: 155px;
       z-index: 9999;
       background: linear-gradient(135deg, #4c1d95, #7e22ce);
       color: #f5f3ff;
