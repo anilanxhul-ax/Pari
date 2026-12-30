@@ -171,7 +171,7 @@ const musicBtn = document.getElementById("musicBtn");
 if (bgMusic && musicBtn) {
   const tryPlayMusic = () => {
     bgMusic.play().then(() => {
-      musicBtn.textContent = "♫ Music: on";
+      musicBtn.textContent = "💜 Borahae: Playing...";
     }).catch(() => {
       // Browser ne autoplay roka ho to pehle click/tap par chal jayega
     });
@@ -190,10 +190,10 @@ if (bgMusic && musicBtn) {
     e.stopPropagation();
     if (bgMusic.paused) {
       bgMusic.play();
-      musicBtn.textContent = "♫ Music: on";
+      musicBtn.textContent = "💜 Borahae: Playing...";
     } else {
       bgMusic.pause();
-      musicBtn.textContent = "♫ Music: off";
+      musicBtn.textContent = "💜 Borahae: Off";
     }
   });
 }
