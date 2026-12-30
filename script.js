@@ -1018,7 +1018,7 @@ owOverlay.addEventListener("click", (e) => {
   yesBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     noBtn.style.display = "none";
-    result.textContent = "Finallyyy!! Screenshot le liya hai maine, ab 'nahi nahi' nahi chalega! 😂💜 You're officially stuck with my care, Pari! ♡";
+    result.textContent = "Finallyyy!! Screenshot le liya h maine, ab 'nahi nahi' nahi chalega! 😂💜 You're officially stuck with my care, Pari! ♡";
     result.classList.add("show");
   });
 })();
