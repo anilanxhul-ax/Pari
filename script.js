@@ -48,14 +48,95 @@ for (let i=1; i<=6; i++) {
   card.append(img, cap); gallery.append(card);
 }
 
-// Hidden hearts game
-const heartMessages = ["A smile looks lovely on you. ♡","May your year sparkle. ✨","You deserve gentle, happy days.","Keep chasing your little dreams. 🌷","And here's one extra virtual hug! 🤗"];
+// Hidden hearts game (Special Upgraded Version + Dreamy Background)
+const hhStyle = document.createElement("style");
+hhStyle.textContent = `
+  /* Hidden Hearts game area ka background */
+  .hh-game-bg {
+    background: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 50%, #ede9fe 100%) !important;
+    border: 1.5px solid #e9d5ff !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 28px rgba(139, 92, 246, 0.14) !important;
+    transition: background 0.6s ease, box-shadow 0.6s ease, border-color 0.6s ease;
+  }
+  /* 5/5 hearts milne par glowing background */
+  .hh-game-bg.hh-complete {
+    background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #e0e7ff 100%) !important;
+    border-color: #ec4899 !important;
+    box-shadow: 0 0 28px rgba(236, 72, 153, 0.35), 0 0 16px rgba(168, 85, 247, 0.25) !important;
+  }
+  .hidden-heart.found {
+    transform: scale(1.25);
+    filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.85));
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+    animation: foundPulse 1.8s ease-in-out infinite alternate;
+  }
+  @keyframes foundPulse {
+    from { transform: scale(1.15); }
+    to { transform: scale(1.3); }
+  }
+  .hh-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 16px;
+    animation: hhPop 0.9s ease-out forwards;
+  }
+  @keyframes hhPop {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3); }
+  }
+`;
+document.head.appendChild(hhStyle);
+
+// Hidden Hearts ke parent box ko automatically classy background lagayein
+const firstHeart = document.querySelector(".hidden-heart");
+const hhContainer = firstHeart ? (firstHeart.closest(".game-card, section, div") || firstHeart.parentElement) : null;
+if (hhContainer) {
+  hhContainer.classList.add("hh-game-bg");
+}
+
+const heartMessages = [
+  "A smile looks lovely on you, Pari. ♡",
+  "May your year sparkle brighter than ever. ✨",
+  "You deserve gentle, peaceful, happy days. 🌷",
+  "Keep chasing all your little dreams. 💫",
+  "Last one! Sending you one extra warm virtual hug! 🫂💜"
+];
+
+function spawnHeartBurst(el, count = 10) {
+  const rect = el.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const emojis = ["💜", "💗", "✨", "♡", "🌷"];
+  for (let k = 0; k < count; k++) {
+    const p = document.createElement("span");
+    p.className = "hh-burst";
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    const angle = (Math.PI * 2 * k) / count;
+    const dist = 45 + Math.random() * 45;
+    p.style.left = `${cx}px`;
+    p.style.top = `${cy}px`;
+    p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+    p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 900);
+  }
+}
+
 document.querySelectorAll(".hidden-heart").forEach((btn, i) => {
   btn.addEventListener("click", () => {
     if (btn.classList.contains("found")) return;
-    btn.classList.add("found"); btn.textContent = "♥"; heartCount++;
-    $("heartFeedback").textContent = `${heartMessages[i]}  Found: ${heartCount} / 5`;
-    if (heartCount === 5) completeGame("hearts", "You found all five hearts! 💗");
+    btn.classList.add("found");
+    btn.textContent = "💜";
+    spawnHeartBurst(btn, 10);
+    heartCount++;
+    $("heartFeedback").textContent = `${heartMessages[i]}  (Found: ${heartCount} / 5)`;
+    if (heartCount === 5) {
+      if (hhContainer) hhContainer.classList.add("hh-complete");
+      spawnHeartBurst(btn, 22);
+      completeGame("hearts", "All 5 hearts found! You unlocked a piece of your gift! 💗✨");
+    }
   });
 });
 
