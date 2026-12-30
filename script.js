@@ -97,11 +97,11 @@ if (hhContainer) {
 }
 
 const heartMessages = [
-  "A smile looks lovely on you, Pari. ♡",
-  "May your year sparkle brighter than ever. ✨",
-  "You deserve gentle, peaceful, happy days. 🌷",
-  "Keep chasing all your little dreams. 💫",
-  "Last one! Sending you one extra warm virtual hug! 🫂💜"
+  "Tumhari smile sabse pyari hai! ♡",
+  "Stay happy always, Pglu. ✨",
+  "You make every day brighter. 🌷",
+  "Meri care hamesha saath hai. 💜",
+  "Last heart! Tum hamesha special ho! 💜"
 ];
 
 function spawnHeartBurst(el, count = 10) {
@@ -123,13 +123,50 @@ function spawnHeartBurst(el, count = 10) {
     setTimeout(() => p.remove(), 900);
   }
 }
+// Heart ke theek upar floating sweet message bubble
+const hbStyle = document.createElement("style");
+hbStyle.textContent = `
+  .hh-bubble {
+    position: fixed;
+    z-index: 99999;
+    background: linear-gradient(135deg, #6d28d9, #db2777);
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(109, 40, 217, 0.35);
+    pointer-events: none;
+    transform: translate(-50%, -100%);
+    animation: hbFloatUp 2.2s ease-out forwards;
+  }
+  @keyframes hbFloatUp {
+    0% { opacity: 0; transform: translate(-50%, -70%) scale(0.85); }
+    15% { opacity: 1; transform: translate(-50%, -115%) scale(1.03); }
+    80% { opacity: 1; transform: translate(-50%, -135%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -155%) scale(0.95); }
+  }
+`;
+document.head.appendChild(hbStyle);
 
+function showHeartBubble(el, text) {
+  const rect = el.getBoundingClientRect();
+  const bubble = document.createElement("div");
+  bubble.className = "hh-bubble";
+  bubble.textContent = text;
+  bubble.style.left = `${rect.left + rect.width / 2}px`;
+  bubble.style.top = `${rect.top - 8}px`;
+  document.body.appendChild(bubble);
+  setTimeout(() => bubble.remove(), 2200);
+}
 document.querySelectorAll(".hidden-heart").forEach((btn, i) => {
   btn.addEventListener("click", () => {
     if (btn.classList.contains("found")) return;
     btn.classList.add("found");
     btn.textContent = "💜";
     spawnHeartBurst(btn, 10);
+    showHeartBubble(btn, heartMessages[i]);
     heartCount++;
     $("heartFeedback").textContent = `${heartMessages[i]}  (Found: ${heartCount} / 5)`;
     if (heartCount === 5) {
