@@ -645,25 +645,25 @@ owOverlay.addEventListener("click", (e) => {
   document.head.appendChild(wishStyle);
 
   const monthsData = [
-    { month: "January", wish: "New year, fresh start—dua hai ki is saal ki shuruaat sukoon, achhi sehat aur dher saari smiles ke saath ho. ✨" },
-    { month: "February", wish: "Har chhote-bade din mein tumhe wo saara pyaar aur care mile jo tum sach mein deserve karti ho. 💗" },
-    { month: "March", wish: "Spring ke saath tumhari life mein bhi naye rang, nayi khushiyan aur achhi vibes aayein. 🌸" },
-    { month: "April", wish: "Kam stress, zyada rest—aur har sham ko apne favourite dramas ke saath ek cosy, peaceful mood. 🎬" },
-    { month: "May", wish: "Chahe dhoop kitni bhi tez ho, tumhara dil hamesha thanda, shaant aur khush rahe. ☀️" },
-    { month: "June", wish: "Barish ki pehli boond jaisi thandak aur wo saari chhoti khushiyan jo bina bole mood achha kar dein. 🌧️" },
-    { month: "July", wish: "Barish ki thandi hawa, sukoon bhari sham, aur har din tumhare chehre par wahi pyari si smile. 🌧️♡" },
-    { month: "August", special: true, badge: "9 Aug ♡", wish: "Mere sabse special one ka birthday month! Is 9 August par sirf itni si dua hai ki tumhari smile kabhi kam na ho, aur aane wala har saal pichle se bhi zyada khoobsurat ho. Happy Birthday in advance, Pari! 💜🎂" },
-    { month: "September", wish: "Soft evenings, favourite BTS songs on repeat, aur ek aisa mahina jisme sab kuch effortlessly sahi lage. 🎶💜" },
-    { month: "October", wish: "Festivals ki roshni se bhi zyada chamke tumhara chehra—aur har wish ko poora hone ka mauka mile. 🪔✨" },
-    { month: "November", wish: "Thandi hawa, warm vibes, aur har us insaan ke liye shukriya jo tumhe dil se smile karwata hai. 🧣" },
-    { month: "December", wish: "Saal khatam hone tak itni khoobsurat yaadein hon ki peeche mud kar dekhte hi chehre par apne-aap smile aa jaye. ♡" }
+    { month: "January", wish: "New year, fresh start—dua h ki is saal ki shuruaat sukoon, achhi sehat or dher saari smiles ke sath ho. ✨" },
+    { month: "February", wish: "Har chhote-bade din m tumhe wo saara pyaar or care mile jo tum sach m deserve karti ho. 💗" },
+    { month: "March", wish: "Spring ke saath tumhari life m bhi naye rang, nayi khushiya or achhi vibes aayein. 🌸" },
+    { month: "April", wish: "Kam stress, zyada rest—or har sham ko apne favourite dramas ke saath ek cosy, peaceful mood. 🎬" },
+    { month: "May", wish: "Chahe dhoop kitni bhi tez ho, tumhara dil hamesha thanda, shaant or khush rahe. ☀️" },
+    { month: "June", wish: "Barish ki pehli boond jaisi thandak or wo saari chhoti khushiya jo bina bole mood achha kar de. 🌧️" },
+    { month: "July", wish: "Barish ki thandi hawa, sukoon bhari sham, or har din tumhare chehre par wahi pyari si smile. 🌧️♡" },
+    { month: "August", special: true, badge: "9 Aug ♡", wish: "Mere sabse special one ka birthday month! Is 9 August par sirf itni si dua hai ki tumhari smile kabhi kam na ho, or aane wala har saal pichle se bhi zyada khoobsurat ho. Happy Birthday in advance, Pari! 💜🎂" },
+    { month: "September", wish: "Soft evenings, favourite BTS songs on repeat, or ek aisa mahina jisme sab kuch effortlessly sahi lage. 🎶💜" },
+    { month: "October", wish: "Festivals ki roshni se bhi zyada chamke tumhara chehra—or har wish ko poora hone ka mauka mile. 🪔✨" },
+    { month: "November", wish: "Thandi hawa, warm vibes, or har us insaan ke liye shukriya jo tumhe dil se smile karwata h. 🧣" },
+    { month: "December", wish: "Saal khatam hone tak itni khoobsurat yaade h ki peeche mud kar dekhte hi chehre par apne-aap smile aa jaye. ♡" }
   ];
 
   const section = document.createElement("section");
   section.className = "wishes-section";
   section.innerHTML = `
     <h2>12 Wishes for 12 Months 🌷</h2>
-    <p class="wishes-sub">Har mahine ke card par tap karo aur apni wish flip karke dekho... ♡</p>
+    <p class="wishes-sub">Pglu Har mhine ke card par tap kro or apni wish flip karke dekho... ♡</p>
     <div class="wishes-grid"></div>
   `;
 
