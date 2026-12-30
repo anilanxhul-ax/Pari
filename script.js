@@ -521,3 +521,153 @@ owOverlay.querySelector(".ow-close").addEventListener("click", (e) => {
 owOverlay.addEventListener("click", (e) => {
   if (e.target === owOverlay) owOverlay.classList.remove("open");
 });
+// 12 Wishes for 12 Months Interactive Cards (August 9 Highlighted)
+(function () {
+  const wishStyle = document.createElement("style");
+  wishStyle.textContent = `
+    .wishes-section {
+      max-width: 960px;
+      margin: 48px auto;
+      padding: 0 18px;
+      text-align: center;
+      font-family: inherit;
+    }
+    .wishes-section h2 {
+      font-size: 26px;
+      color: #5b21b6;
+      margin-bottom: 6px;
+    }
+    .wishes-sub {
+      font-size: 14px;
+      color: #7c3aed;
+      margin-bottom: 24px;
+    }
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .wish-card {
+      background: #fff9fc;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 18px;
+      padding: 18px 16px;
+      cursor: pointer;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      user-select: none;
+    }
+    .wish-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(139, 92, 246, 0.16);
+      border-color: #c084fc;
+    }
+    .wish-card.august-special {
+      background: linear-gradient(135deg, #fdf2f8, #f3e8ff);
+      border: 2px solid #ec4899;
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.35);
+      animation: augGlow 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes augGlow {
+      from { box-shadow: 0 0 12px rgba(236, 72, 153, 0.25); }
+      to { box-shadow: 0 0 24px rgba(168, 85, 247, 0.5); }
+    }
+    .aug-badge {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      box-shadow: 0 4px 10px rgba(236, 72, 153, 0.35);
+    }
+    .wish-month {
+      font-size: 17px;
+      font-weight: 700;
+      color: #6b21a8;
+    }
+    .wish-hint {
+      font-size: 12px;
+      color: #a855f7;
+      margin-top: 6px;
+    }
+    .wish-text {
+      display: none;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #4a235a;
+      margin-top: 8px;
+    }
+    .wish-card.revealed .wish-hint {
+      display: none;
+    }
+    .wish-card.revealed .wish-text {
+      display: block;
+    }
+    .wish-card.revealed {
+      background: #ffffff;
+      border-color: #a855f7;
+    }
+    .wish-card.august-special.revealed {
+      background: linear-gradient(135deg, #fff1f7, #f5e8ff);
+      border-color: #ec4899;
+    }
+  `;
+  document.head.appendChild(wishStyle);
+
+  const monthsData = [
+    { month: "January", wish: "New year, fresh start—dua hai ki is saal ki shuruaat sukoon, achhi sehat aur dher saari smiles ke saath ho. ✨" },
+    { month: "February", wish: "Har chhote-bade din mein tumhe wo saara pyaar aur care mile jo tum sach mein deserve karti ho. 💗" },
+    { month: "March", wish: "Spring ke saath tumhari life mein bhi naye rang, nayi khushiyan aur achhi vibes aayein. 🌸" },
+    { month: "April", wish: "Kam stress, zyada rest—aur har sham ko apne favourite dramas ke saath ek cosy, peaceful mood. 🎬" },
+    { month: "May", wish: "Chahe dhoop kitni bhi tez ho, tumhara dil hamesha thanda, shaant aur khush rahe. ☀️" },
+    { month: "June", wish: "Barish ki pehli boond jaisi thandak aur wo saari chhoti khushiyan jo bina bole mood achha kar dein. 🌧️" },
+    { month: "July", wish: "Barish ki thandi hawa, sukoon bhari sham, aur har din tumhare chehre par wahi pyari si smile. 🌧️♡" },
+    { month: "August", special: true, badge: "9 Aug ♡", wish: "Mere sabse special one ka birthday month! Is 9 August par sirf itni si dua hai ki tumhari smile kabhi kam na ho, aur aane wala har saal pichle se bhi zyada khoobsurat ho. Happy Birthday in advance, Pari! 💜🎂" },
+    { month: "September", wish: "Soft evenings, favourite BTS songs on repeat, aur ek aisa mahina jisme sab kuch effortlessly sahi lage. 🎶💜" },
+    { month: "October", wish: "Festivals ki roshni se bhi zyada chamke tumhara chehra—aur har wish ko poora hone ka mauka mile. 🪔✨" },
+    { month: "November", wish: "Thandi hawa, warm vibes, aur har us insaan ke liye shukriya jo tumhe dil se smile karwata hai. 🧣" },
+    { month: "December", wish: "Saal khatam hone tak itni khoobsurat yaadein hon ki peeche mud kar dekhte hi chehre par apne-aap smile aa jaye. ♡" }
+  ];
+
+  const section = document.createElement("section");
+  section.className = "wishes-section";
+  section.innerHTML = `
+    <h2>12 Wishes for 12 Months 🌷</h2>
+    <p class="wishes-sub">Har mahine ke card par tap karo aur apni wish dekho... ♡</p>
+    <div class="wishes-grid"></div>
+  `;
+
+  const grid = section.querySelector(".wishes-grid");
+  monthsData.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "wish-card" + (item.special ? " august-special" : "");
+    card.innerHTML = `
+      ${item.badge ? `<span class="aug-badge">${item.badge}</span>` : ""}
+      <div class="wish-month">${item.month}${item.special ? " 💜" : ""}</div>
+      <div class="wish-hint">Tap to open wish 💌</div>
+      <div class="wish-text">${item.wish}</div>
+    `;
+    card.addEventListener("click", (e) => {
+      e.stopPropagation();
+      card.classList.toggle("revealed");
+    });
+    grid.appendChild(card);
+  });
+
+  const footer = document.querySelector("footer");
+  if (footer) {
+    footer.parentNode.insertBefore(section, footer);
+  } else {
+    document.body.appendChild(section);
+  }
+})();
