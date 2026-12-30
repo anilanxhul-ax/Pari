@@ -250,6 +250,7 @@ const bgMusic = document.getElementById("bgMusic");
 const musicBtn = document.getElementById("musicBtn");
 
 if (bgMusic && musicBtn) {
+  musicBtn.textContent = "💜 Borahae: Off";
   const tryPlayMusic = () => {
     bgMusic.play().then(() => {
       musicBtn.textContent = "💜 Borahae: Playing...";
