@@ -729,12 +729,12 @@ owOverlay.addEventListener("click", (e) => {
   const monthsData = [
     { month: "January", wish: "New year, fresh start—dua h ki is saal ki shuruaat sukoon, achhi sehat or dher saari smiles ke sath ho. ✨" },
     { month: "February", wish: "Har chhote-bade din m tumhe wo saara pyaar or care mile jo tum sach m deserve karti ho. 💗" },
-    { month: "March", wish: "Spring ke saath tumhari life m bhi naye rang, nayi khushiya or achhi vibes aayein. 🌸" },
+    { month: "March", wish: "Spring ke saath tumhari life m bhi naye rang, nayi khushiya or achhi vibes aaye. 🌸" },
     { month: "April", wish: "Kam stress, zyada rest—or har sham ko apne favourite dramas ke saath ek cosy, peaceful mood. 🎬" },
     { month: "May", wish: "Chahe dhoop kitni bhi tez ho, tumhara dil hamesha thanda, shaant or khush rahe. ☀️" },
     { month: "June", wish: "Barish ki pehli boond jaisi thandak or wo saari chhoti khushiya jo bina bole mood achha kar de. 🌧️" },
     { month: "July", wish: "Barish ki thandi hawa, sukoon bhari sham, or har din tumhare chehre par wahi pyari si smile. 🌧️♡" },
-    { month: "August", special: true, badge: "9 Aug ♡", wish: "Mere sabse special one ka birthday month! Is 9 August par sirf itni si dua hai ki tumhari smile kabhi kam na ho, or aane wala har saal pichle se bhi zyada khoobsurat ho. Happy Birthday in advance, Pari! 💜🎂" },
+    { month: "August", special: true, badge: "9 Aug ♡", wish: "Mere sabse special one ka birthday month! Is 9 August par sirf itni si dua hai ki tumhari smile kabhi kam na ho, or aane wala har saal pichle se bhi zyada khoobsurat ho.! 💜🎂" },
     { month: "September", wish: "Soft evenings, favourite BTS songs on repeat, or ek aisa mahina jisme sab kuch effortlessly sahi lage. 🎶💜" },
     { month: "October", wish: "Festivals ki roshni se bhi zyada chamke tumhara chehra—or har wish ko poora hone ka mauka mile. 🪔✨" },
     { month: "November", wish: "Thandi hawa, warm vibes, or har us insaan ke liye shukriya jo tumhe dil se smile karwata h. 🧣" },
@@ -869,5 +869,156 @@ owOverlay.addEventListener("click", (e) => {
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
     secret.classList.toggle("show");
+  });
+})();
+// Funny "Nahi" Poori Screen Par Bhaagne Wala Question (Mobile + Desktop)
+(function () {
+  const fStyle = document.createElement("style");
+  fStyle.textContent = `
+    .funny-q-box {
+      max-width: 680px;
+      margin: 32px auto;
+      padding: 26px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #fff5fa, #f3e8ff);
+      border: 2px dashed #d8b4fe;
+      border-radius: 22px;
+      box-shadow: 0 10px 26px rgba(139, 92, 246, 0.14);
+      position: relative;
+      font-family: inherit;
+    }
+    .funny-q-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #5b21b6;
+      margin: 0 0 8px;
+    }
+    .funny-q-sub {
+      font-size: 13.5px;
+      color: #7c3aed;
+      margin: 0 0 22px;
+    }
+    .funny-btns {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      min-height: 52px;
+    }
+    .funny-yes-btn {
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-family: inherit;
+    }
+    .funny-yes-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 22px rgba(168, 85, 247, 0.5);
+    }
+    .funny-no-btn {
+      background: #ffffff;
+      color: #6b21a8;
+      border: 1.5px solid #c084fc;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: left 0.25s ease, top 0.25s ease;
+      font-family: inherit;
+      z-index: 99999;
+      touch-action: none;
+    }
+    .funny-result {
+      display: none;
+      margin-top: 18px;
+      padding: 12px 16px;
+      background: #ffffff;
+      border: 1.5px solid #a855f7;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #4c1d95;
+      line-height: 1.5;
+    }
+    .funny-result.show {
+      display: block;
+    }
+  `;
+  document.head.appendChild(fStyle);
+
+  const box = document.createElement("section");
+  box.className = "funny-q-box";
+  box.innerHTML = `
+    <h3 class="funny-q-title">Ek last honest sawal... sach-sach batana! 🤭</h3>
+    <p class="funny-q-sub">Kya tum maanti ho ki tum meri sabse special one ho or har baat par "nahi nahi" krna band karogi? 💜</p>
+    <div class="funny-btns">
+      <button type="button" class="funny-yes-btn" id="funnyYesBtn">Haan, bilkul! ♡</button>
+      <button type="button" class="funny-no-btn" id="funnyNoBtn">Nahi nahi 😒</button>
+    </div>
+    <div class="funny-result" id="funnyResult"></div>
+  `;
+
+  const target = document.querySelector(".wishes-section") || document.querySelector("footer");
+  if (target) {
+    target.parentNode.insertBefore(box, target);
+  } else {
+    document.body.appendChild(box);
+  }
+
+  const yesBtn = box.querySelector("#funnyYesBtn");
+  const noBtn = box.querySelector("#funnyNoBtn");
+  const result = box.querySelector("#funnyResult");
+
+  const noTeases = [
+    "Nice try! 😂",
+    "Pakad ke dikhao! 😜",
+    "Nahi nahi, nahi chalta yaha! 🤭",
+    "Seedha Ha dabao! 💜"
+  ];
+  let teaseIndex = 0;
+
+  function moveNoButton() {
+    // Button ko body mein le aao taaki poori screen par ghoom sake
+    if (noBtn.parentElement !== document.body) {
+      document.body.appendChild(noBtn);
+    }
+    noBtn.style.position = "fixed";
+    const pad = 20;
+    const maxX = Math.max(pad, window.innerWidth - noBtn.offsetWidth - pad);
+    const maxY = Math.max(pad, window.innerHeight - noBtn.offsetHeight - pad);
+    const randX = Math.floor(pad + Math.random() * (maxX - pad));
+    const randY = Math.floor(pad + Math.random() * (maxY - pad));
+    noBtn.style.left = `${randX}px`;
+    noBtn.style.top = `${randY}px`;
+    noBtn.textContent = noTeases[teaseIndex % noTeases.length];
+    teaseIndex++;
+  }
+
+  // Laptop hover + Mobile touch dono par poori screen par bhaag jayega
+  noBtn.addEventListener("mouseenter", moveNoButton);
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveNoButton();
+  }, { passive: false });
+  noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    moveNoButton();
+  });
+
+  // Yes button dabane par funny + cute message
+  yesBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    noBtn.style.display = "none";
+    result.textContent = "Finallyyy!! Screenshot le liya hai maine, ab 'nahi nahi' nahi chalega! 😂💜 You're officially stuck with my care, Pari! ♡";
+    result.classList.add("show");
   });
 })();
