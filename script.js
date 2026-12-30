@@ -958,8 +958,8 @@ owOverlay.addEventListener("click", (e) => {
   const box = document.createElement("section");
   box.className = "funny-q-box";
   box.innerHTML = `
-    <h3 class="funny-q-title">Ek last honest sawal... sach-sach batana! 🤭</h3>
-    <p class="funny-q-sub">Kya tum maanti ho ki tum meri sabse special one ho or har baat par "nahi nahi" krna band karogi? 💜</p>
+    <h3 class="funny-q-title">Ek last honest sawal... sach-sach btana Pglu! 🤭</h3>
+    <p class="funny-q-sub">Kya tum maanti ho ki tum meri sabse special one ho or har baat par "nahi nahi" krna band krogi? 💜</p>
     <div class="funny-btns">
       <button type="button" class="funny-yes-btn" id="funnyYesBtn">Haan, bilkul! ♡</button>
       <button type="button" class="funny-no-btn" id="funnyNoBtn">Nahi nahi 😒</button>
@@ -1018,7 +1018,7 @@ owOverlay.addEventListener("click", (e) => {
   yesBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     noBtn.style.display = "none";
-    result.textContent = "Finallyyy!! Screenshot le liya h maine, ab 'nahi nahi' nahi chalega! 😂💜 You're officially stuck with my care, Pari! ♡";
+    result.textContent = "Finallyyy!! Akhirkar haar maan hi li na? Screenshot le liya h maine, ab 'nahi nahi' nahi chalega! 😂💜 You're officially stuck with my care, Pglu! ♡";
     result.classList.add("show");
   });
 })();
