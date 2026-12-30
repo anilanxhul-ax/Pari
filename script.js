@@ -521,7 +521,7 @@ owOverlay.querySelector(".ow-close").addEventListener("click", (e) => {
 owOverlay.addEventListener("click", (e) => {
   if (e.target === owOverlay) owOverlay.classList.remove("open");
 });
-// 12 Wishes for 12 Months Interactive Cards (August 9 Highlighted)
+// 12 Wishes for 12 Months Interactive 3D Flip Cards (August 9 Highlighted)
 (function () {
   const wishStyle = document.createElement("style");
   wishStyle.textContent = `
@@ -540,39 +540,71 @@ owOverlay.addEventListener("click", (e) => {
     .wishes-sub {
       font-size: 14px;
       color: #7c3aed;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
     .wishes-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
     .wish-card {
-      background: #fff9fc;
-      border: 1.5px solid #e9d5ff;
-      border-radius: 18px;
-      padding: 18px 16px;
+      background: transparent;
+      height: 165px;
+      perspective: 1000px;
       cursor: pointer;
-      min-height: 120px;
+      user-select: none;
+      position: relative;
+    }
+    .wish-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .wish-card.revealed .wish-card-inner {
+      transform: rotateY(180deg);
+    }
+    .wish-front, .wish-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.08);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      position: relative;
-      user-select: none;
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.12);
     }
-    .wish-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 24px rgba(139, 92, 246, 0.16);
+    .wish-front {
+      background: linear-gradient(145deg, #fff9fc, #f5ebff);
+      border: 1.5px solid #e9d5ff;
+    }
+    .wish-card:hover .wish-front {
       border-color: #c084fc;
+      box-shadow: 0 10px 24px rgba(139, 92, 246, 0.22);
     }
-    .wish-card.august-special {
+    .wish-back {
+      background: #ffffff;
+      border: 2px solid #a855f7;
+      transform: rotateY(180deg);
+      color: #4a235a;
+      font-size: 13px;
+      line-height: 1.48;
+      overflow-y: auto;
+    }
+    .wish-card.august-special .wish-front {
       background: linear-gradient(135deg, #fdf2f8, #f3e8ff);
       border: 2px solid #ec4899;
       box-shadow: 0 0 18px rgba(236, 72, 153, 0.35);
       animation: augGlow 2.4s ease-in-out infinite alternate;
+    }
+    .wish-card.august-special .wish-back {
+      background: linear-gradient(135deg, #fff1f7, #f5e8ff);
+      border: 2px solid #ec4899;
     }
     @keyframes augGlow {
       from { box-shadow: 0 0 12px rgba(236, 72, 153, 0.25); }
@@ -589,37 +621,25 @@ owOverlay.addEventListener("click", (e) => {
       padding: 3px 10px;
       border-radius: 50px;
       box-shadow: 0 4px 10px rgba(236, 72, 153, 0.35);
+      z-index: 2;
     }
     .wish-month {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       color: #6b21a8;
     }
     .wish-hint {
       font-size: 12px;
       color: #a855f7;
-      margin-top: 6px;
-    }
-    .wish-text {
-      display: none;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: #4a235a;
       margin-top: 8px;
     }
-    .wish-card.revealed .wish-hint {
-      display: none;
-    }
-    .wish-card.revealed .wish-text {
-      display: block;
-    }
-    .wish-card.revealed {
-      background: #ffffff;
-      border-color: #a855f7;
-    }
-    .wish-card.august-special.revealed {
-      background: linear-gradient(135deg, #fff1f7, #f5e8ff);
-      border-color: #ec4899;
+    .wish-back-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #a855f7;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
   `;
   document.head.appendChild(wishStyle);
@@ -643,7 +663,7 @@ owOverlay.addEventListener("click", (e) => {
   section.className = "wishes-section";
   section.innerHTML = `
     <h2>12 Wishes for 12 Months 🌷</h2>
-    <p class="wishes-sub">Har mahine ke card par tap karo aur apni wish dekho... ♡</p>
+    <p class="wishes-sub">Har mahine ke card par tap karo aur apni wish flip karke dekho... ♡</p>
     <div class="wishes-grid"></div>
   `;
 
@@ -652,14 +672,29 @@ owOverlay.addEventListener("click", (e) => {
     const card = document.createElement("div");
     card.className = "wish-card" + (item.special ? " august-special" : "");
     card.innerHTML = `
-      ${item.badge ? `<span class="aug-badge">${item.badge}</span>` : ""}
-      <div class="wish-month">${item.month}${item.special ? " 💜" : ""}</div>
-      <div class="wish-hint">Tap to open wish 💌</div>
-      <div class="wish-text">${item.wish}</div>
+      <div class="wish-card-inner">
+        <div class="wish-front">
+          ${item.badge ? `<span class="aug-badge">${item.badge}</span>` : ""}
+          <div class="wish-month">${item.month}${item.special ? " 💜" : ""}</div>
+          <div class="wish-hint">Tap to flip 💌</div>
+        </div>
+        <div class="wish-back">
+          <div class="wish-back-title">${item.month}${item.special ? " • 9 Aug ♡" : ""}</div>
+          <div>${item.wish}</div>
+        </div>
+      </div>
     `;
     card.addEventListener("click", (e) => {
       e.stopPropagation();
-      card.classList.toggle("revealed");
+      const isAlreadyOpen = card.classList.contains("revealed");
+      // Baaki saare cards close (flip back) kar dein
+      grid.querySelectorAll(".wish-card.revealed").forEach((c) => {
+        c.classList.remove("revealed");
+      });
+      // Agar pehle se open nahi tha, to sirf is card ko open karein
+      if (!isAlreadyOpen) {
+        card.classList.add("revealed");
+      }
     });
     grid.appendChild(card);
   });
