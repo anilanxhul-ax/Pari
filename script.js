@@ -706,3 +706,86 @@ owOverlay.addEventListener("click", (e) => {
     document.body.appendChild(section);
   }
 })();
+// Borahae Quote Box + Secret Clickable Purple Heart Badge
+(function () {
+  const bStyle = document.createElement("style");
+  bStyle.textContent = `
+    .borahae-box {
+      max-width: 680px;
+      margin: 28px auto 16px;
+      padding: 18px 22px;
+      text-align: center;
+      background: linear-gradient(135deg, #f8f2ff, #fff5fa);
+      border: 1.5px solid #e9d5ff;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.1);
+      color: #5b21b6;
+      font-family: inherit;
+    }
+    .borahae-quote {
+      font-size: 14.5px;
+      line-height: 1.6;
+      margin: 0 0 12px;
+      font-style: italic;
+    }
+    .borahae-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-family: inherit;
+    }
+    .borahae-badge:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.45);
+    }
+    .borahae-secret {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 1px dashed #c084fc;
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: #4c1d95;
+      line-height: 1.5;
+    }
+    .borahae-secret.show {
+      display: block;
+    }
+  `;
+  document.head.appendChild(bStyle);
+
+  const box = document.createElement("div");
+  box.className = "borahae-box";
+  box.innerHTML = `
+    <p class="borahae-quote">"I purple you — hamesha aise hi trust, care aur khushiyan bani rahein. 💜"</p>
+    <button type="button" class="borahae-badge" id="borahaeBtn">💜 Tap for Borahae</button>
+    <div class="borahae-secret" id="borahaeSecret">
+      Borahae (I Purple You) — rainbow ke aakhiri rang ki tarah, ye bond bhi hamesha ke liye hai. 💜✨
+    </div>
+  `;
+
+  const footer = document.querySelector("footer");
+  if (footer) {
+    footer.parentNode.insertBefore(box, footer);
+  } else {
+    document.body.appendChild(box);
+  }
+
+  const btn = box.querySelector("#borahaeBtn");
+  const secret = box.querySelector("#borahaeSecret");
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    secret.classList.toggle("show");
+  });
+})();
