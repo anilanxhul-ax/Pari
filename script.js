@@ -438,7 +438,7 @@ document.body.appendChild(hugPopup);
 const hugMessages = [
   "Sending you the tightest virtual hug right now! 💜🫂",
   "No matter how far we are, you're never alone. Big hug for my special one! ♡",
-  "Thoda sa stress kam hua? Ye lo ek aur warm hug! ✨💗",
+  "Thoda sa stress kam hua? Ye lo ek or warm hug! ✨💗",
   "Whenever your day feels heavy, just tap this and remember I'm cheering for you. 🌷"
 ];
 
@@ -594,7 +594,7 @@ const owData = [
   },
  {
   title: "When you're stressed 🫂",
-  text: "Stress ko mute par daalo, headphones lagao, aur ek warm comfort show ya apna favourite BTS song play karo. You deserve peace, always. 💜🎶"
+  text: "Stress ko mute par daalo, headphones lagao, or ek warm comfort show ya apna favourite BTS song play kro. You deserve peace, always. 💜🎶"
 }
 ];
 
