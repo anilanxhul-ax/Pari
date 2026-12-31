@@ -180,8 +180,8 @@ document.querySelectorAll(".hidden-heart").forEach((btn, i) => {
 // Quiz – edit these questions/answers to match Pari's actual favourites.
 const questions = [
   {q:"Which music world brings so much excitement?", a:["BTS","Classical only","No music"], correct:0, note:"A little BTS energy! 💜"},
-  {q:"What is Pari's most iconic dialogue for almost everything?", a:["Always Yes","Nahi nahi nahi!","Ha jarur"], correct:1, note:"Thailand, here we come someday! 🇹🇭"},
-  {q:"What makes a perfect day even better?", a:["A favourite drama","A boring lecture","A broken phone"], correct:0, note:"A cosy drama day sounds lovely! 🎬"},
+  {q:"What is Pari's most iconic dialogue for almost everything?", a:["Always Yes","Nahi nahi nahi!","Ha jarur"], correct:1, note:"Haha, caught you! Par phir bhi sabse cute ho! 😂"},
+  {q:"How hard is it to make Pari say 'Haan' to something?", a:["Olympic-level mission 🏅😂","Hw hard😤🙄","NASA scientist chahiye"], correct:0, note:"Gold medal for making everyone work hard for a 'Haan'! 😂💜"},
   {q:"What should 2027 bring Pari?", a:["More stress","Less laughter","Happiness and adventures"], correct:2, note:"Only good things for you! 🌸"},
   {q:"One thing Pari should never stop doing?", a:["Being herself","Doubting every dream","Hiding her smile"], correct:0, note:"Always be your lovely self. ♡"}
 ];
